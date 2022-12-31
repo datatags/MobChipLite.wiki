@@ -188,7 +188,7 @@ Here's how to create a path:
 ```java
 import me.gamercoder215.mobchip.bukkit.BukkitBrain;
 import me.gamercoder215.mobchip.EntityBrain;
-import me.gamercoder215.mobchip.ai.navigation.NavigationNode;
+import me.gamercoder215.mobchip.util.Position;
 import me.gamercoder215.mobchip.ai.navigation.NavigationPath;
 import me.gamercoder215.mobchip.ai.navigation.EntityNavigation;
 
@@ -201,16 +201,16 @@ public class MyPlugin extends JavaPlugin {
         EntityNavigation navigation = brain.createNavigation();
 
         // Creates and adds a new Node at (100, 64, 128)
-        NavigationNode point1 = new NavigationNode(100, 64, 128);
+        Position point1 = new Position(100, 64, 128);
         navigation.addPoint(point1);
 
         // Creates and adds a new Node at (-162, 65, -278)
-        NavigationNode point2 = new NavigationNode(-162, 65, -278);
+        Position point2 = new Position(-162, 65, -278);
         navigation.addPoint(point2);
 
         // Creates and adds the final Node at (-178, 77, -300)
         // Final Points need to be explicitly specified
-        NavigationNode point3 = new NavigationNode(-178, 77, -300);
+        Position point3 = new Position(-178, 77, -300);
         navigation.setFinalPoint(point3);
 
         // Because we're going over large distances, we need to specify a large range
