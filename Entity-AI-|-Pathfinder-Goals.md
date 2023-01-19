@@ -1,5 +1,3 @@
-# Pathfinders
-
 Pathfinders are how Mobs/Creatures do regular actions (Floating on water, Attacking, Avoiding Entities, etc). This guide will show you how to use the built-in ones available in Vanilla Minecraft, or how to create your own.
 
 Examples below will **only** include imports necessary for MobChip, not for anything else (e.g. Bukkit and Java Imports).
