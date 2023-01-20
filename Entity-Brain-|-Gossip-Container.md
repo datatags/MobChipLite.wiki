@@ -62,10 +62,10 @@ public class MyPlugin extends JavaPlugin {
         Player p = Bukkit.getPlayer("cooldude95");
 
         // Modify Reputation for MINOR_POSITIVE
-        int majorRep = manager.put(p, GossipType.MINOR_POSITIVE);
+        manager.put(p, GossipType.MINOR_POSITIVE);
 
         // Modify Reputation with MINOR_NEGATIVE and a Maximum Decay Type
-        int negRep = manager.put(p, GossipType.MINOR_NEGATIVE, 20); // Max refers to the maximum of how much will be decayed
+        manager.put(p, GossipType.MINOR_NEGATIVE, 20); // Max refers to the maximum of how much will be decayed
     }
 
 }
