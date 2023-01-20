@@ -3,6 +3,7 @@ Attributes are used to store numerical data on an entity for an entity's functio
 ## Get & Modify Attribute Instance
 Want to let passive mobs attack people? They need Attack Damage and Attack Knockback attributes. MobChip will allow you to do that!
 
+The attribute will be added automatically if it does not exist.
 ```java
 import me.gamercoder215.mobchip.EntityBrain;
 import me.gamercoder215.mobchip.ai.attribute.AttributeInstance;
