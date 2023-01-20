@@ -11,7 +11,7 @@ import me.gamercoder215.mobchip.bukkit.BukkitBrain;
 public class MySensor extends CustomSensor<Drowned> { // A Sensor for a Bukkit Drowned
 
     public MySensor(MyPlugin plugin) {
-        super(Drowned.class, new NamespacedKey(plugin, "mysensor", 40); // Input Class, unique NamespacedKey for Sensor, and scan rate for memories every tick
+        super(Drowned.class, new NamespacedKey(plugin, "mysensor"), 40); // Input Class, unique NamespacedKey for Sensor, and scan rate for memories every tick
     }
 
     @Override
