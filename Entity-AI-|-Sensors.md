@@ -44,3 +44,23 @@ public class MyPlugin extends JavaPlugin {
     }
 } 
 ```
+
+## Add a Sensor
+This will show you how to add a custom sensor to the Entity's Senses. **The sensor must be registered**.
+
+```java
+import me.gamercoder215.mobchip.EntityBrain;
+import me.gamercoder215.mobchip.bukkit.BukkitBrain;
+
+public class MyPlugin extends JavaPlugin {
+  
+    public void addSensor(Drowned d) {
+        EntityBrain brain = BukkitBrain.getBrain(d);
+
+        EntitySenses senses = brain.getSenses();
+
+        MySensor sensor = new MySensor(this);
+        senses.addSensor(sensor); // Make sure sensor is registered in onEnable() before adding!
+    }
+}
+```
