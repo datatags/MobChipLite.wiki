@@ -20,8 +20,8 @@ public class MyPlugin extends JavaPlugin {
         // Goal Selector
         EntityAI goal = brain.getGoalAI();
 
-        // EntityAI Interface extends Map<Integer, Pathfinder>, so you can use map keywords
-        // Pathfinders each have a priority, and will go through each one from least priority to most priority
+        // EntityAI Interface allows the usage of map keywords
+        // Pathfinders each have a priority and will go through each one from least priority to most priority
 
         // Gets Pathfinder with the priority of 0
 
@@ -66,17 +66,17 @@ public class MyPlugin extends JavaPlugin {
 
         /* We're going to avoid... Creepers.
          * Pathfinders require passing the Entity Instance, and in this case, we need the Creeper class
-         * 3rd Argument - Max Distance - Maximum Distnace needed to stop fleeing
+         * 3rd Argument - Max Distance - Maximum Distance needed to stop fleeing
          * 4th Argument - Speed Modifier - Speed Modifier while Sprinting/Walking away
          *
          * We'll say we need to be 10 blocks away from creepers, with a speed modifier of 2.
          */
         PathfinderAvoidEntity pathfinder = new PathfinderAvoidEntity<Creeper>(m, Creeper.class, 10, 2);
 
-        // Either selector basically does the same, however it is generally common practice to add targeting goals
-        // to the target selector so that other important goals (floating, breathing, etc) don't get overriden.
+        // Either selector does the same, however, it is generally common practice to add targeting goals
+        // to the target selector so that other important goals (floating, breathing, etc) don't get overridden.
 
-        // Has highest priority
+        // Has the highest priority
         target.put(0, pathfinder);
     }
 
@@ -84,7 +84,7 @@ public class MyPlugin extends JavaPlugin {
 ```
 
 ### Custom Pathfinders
-Minecrfat has a built-in method of creating your own functionality for a pathfinder.
+Minecraft has a built-in method of creating your functionality for a pathfinder.
 
 Say you want to have a custom pathfinder for your own Pet System? Custom Entity Attacks? MobChip contains a well-documented abstract class you can extend that shows you how to set it up.
 
