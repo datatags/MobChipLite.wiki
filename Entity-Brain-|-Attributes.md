@@ -16,9 +16,9 @@ public class MyPlugin extends JavaPlugin {
         EntityBrain brain = BukkitBrain.getBrain(c);
         
         // Extends Bukkit AttributeInstance
-        AttributeInstance attack = brain.getAttribteInstance(EntityAttribute.GENERIC_ATTACK_DAMAGE);
+        AttributeInstance attack = brain.getAttributeInstance(EntityAttribute.GENERIC_ATTACK_DAMAGE);
         attack.setBaseValue(3.0D);
-        attack.addModifier(new AttributeModifier(UUID.randomUUID(), "modifier-1", 5.0D, AttributeModifier.Operation.MULTIPLY_SCALAR_1); // Supports Bukkit Attribute Modifiers
+        attack.addModifier(new AttributeModifier(UUID.randomUUID(), "modifier-1", 5.0D, AttributeModifier.Operation.MULTIPLY_SCALAR_1)); // Supports Bukkit Attribute Modifiers
 
         AttributeInstance knockback = brain.getAttributeInstance(EntityAttribute.GENERIC_ATTACK_KNOCKBACK);
         knockback.setBaseValue(1.0D);
