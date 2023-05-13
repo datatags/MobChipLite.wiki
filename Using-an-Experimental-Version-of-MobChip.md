@@ -42,12 +42,30 @@ git checkout 840a4c6c
 
 Finally, Build and Install MobChip to your local Maven Repository.
 
+**Versions before 1.9.0**
+
 This step requires the [Maven Build Tool](https://maven.apache.org/install.html) to be installed.
 ```bash
 # In the folder with .git shown, the cloned repository
 
 # Cleans the working space, then installs the builds to your Local Maven Repository
 mvn clean install
+```
+
+**Versions 1.9.0 and after**
+
+v1.9.0 converted MobChip's build tool to [Gradle](https://gradle.org/install/), which means that tool has to be installed.
+```bash
+# In the folder with .git shown, the cloned repository
+
+# Some unix-based (macOS and Linux) machines require additional permissions
+chmod +x ./gradlew
+
+# Cleans the working space, then installs the builds to your Local Maven Repository
+./gradlew clean build publishToMavenLocal
+
+# Or, if on windows
+gradlew clean build publishToMavenLocal
 ```
 
 ## Implementation
