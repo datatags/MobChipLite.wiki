@@ -2,6 +2,12 @@ Pathfinders are how Mobs/Creatures do regular actions (Floating on water, Attack
 
 Examples below will **only** include imports necessary for MobChip, not for anything else (e.g. Bukkit and Java Imports).
 
+## Introduction
+
+A Pathfinder is how entities normally move around and perform actions based on the environment around them. For example, they control which entities float in water, afraid of the sun, panic when damaged, and more.
+
+The `EntityAI` interface extends a `Set<WrappedPathfinder>`. `WrappedPathfinder` contains your Pathfinder class (which represents your actions), and the **priority** of the Pathfinder. Pathfinders will execute in their priority order, from least to greatest.
+
 ## Fetching
 
 Here's how to fetch a Pathfinder from the Goal Selector:
@@ -13,28 +19,20 @@ import me.gamercoder215.mobchip.bukkit.BukkitBrain;
 
 public class MyPlugin extends JavaPlugin {
 
-    public Pathfinder getPathfinder(Mob m) {
+    public void getPathfinder(Mob m) {
 
         EntityBrain brain = BukkitBrain.getBrain(m);
 
         // Goal Selector
         EntityAI goal = brain.getGoalAI();
 
-        // EntityAI Interface allows the usage of map keywords
-        // Pathfinders each have a priority and will go through each one from least priority to most priority
+        // EntityAI Interface extends Set<WrappedPathfinder>
+        for (Pathfinder pathfinder : goal) {
+            System.out.println(pathfinder.getName());
+        }
 
-        // Gets Pathfinder with the priority of 0
-
-        Pathfinder p = goal.get(0);
-        return p;
-
-        // Gets Pathfinder with the priority of 2
-        Pathfinder p2 = goal.get(2);
-        return p2;
-
-        // Gets Pathfinder from the Target Selector with the priority of 5
-        Pathfinder p3 = brian.getTargetAI().get(5);
-        return p3;
+        // Gets all Pathfinders with the priority of 0
+        List<WrappedPathfinder> pathfinders0 = goal.stream().filter(wp -> wp.getPriority() == 0).toList();
     }
 
 }
@@ -71,7 +69,7 @@ public class MyPlugin extends JavaPlugin {
          *
          * We'll say we need to be 10 blocks away from creepers, with a speed modifier of 2.
          */
-        PathfinderAvoidEntity pathfinder = new PathfinderAvoidEntity<Creeper>(m, Creeper.class, 10, 2);
+        PathfinderAvoidEntity<Creeper> pathfinder = new PathfinderAvoidEntity<>(m, Creeper.class, 10, 2);
 
         // Either selector does the same, however, it is generally common practice to add targeting goals
         // to the target selector so that other important goals (floating, breathing, etc) don't get overridden.
