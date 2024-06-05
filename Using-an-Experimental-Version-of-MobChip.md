@@ -1,12 +1,11 @@
-This wiki page will explain how you can use an experimental version of MobChip through your build tool.
+This wiki page will explain how you can use an experimental version of MobChipLite through your build tool.
 
 ## Setup
-This project uses the following JDKs, and building will fail without all 3:
-- JDK 8 for MC 1.13-1.16.5
-- JDK 16 for MC 1.17
-- JDK 17 for MC 1.18+
+This project uses the following JDKs, and building will fail if either is missing:
+- JDK 17 for MC 1.17-1.20.4
+- JDK 21 for MC 1.20.6+
 
-If you haven't already installed all 3, go ahead and do so from your [favorite distribution center](https://adoptium.net/temurin/releases/).
+If you haven't already installed both, go ahead and do so from your [favorite distribution center](https://adoptium.net/temurin/releases/).
 
 You can check by running the following command in your terminal:
 ```bash
@@ -20,7 +19,7 @@ OpenJDK 64-Bit Server VM Temurin-17.0.1+12 (build 17.0.1+12, mixed mode, sharing
 
 First, clone the repository:
 ```bash
-git clone https://github.com/GamerCoder215/MobChip.git
+git clone https://github.com/datatags/MobChipLite.git
 
 cd MobChip
 ```
@@ -40,7 +39,7 @@ git checkout ver/1.8.1
 git checkout 840a4c6c
 ```
 
-Finally, Build and Install MobChip to your local Maven Repository.
+Finally, Build and Install MobChipLite to your local Maven Repository.
 
 ### Versions 1.9.0 and after
 
@@ -56,16 +55,6 @@ chmod +x ./gradlew
 
 # Or, if on windows
 gradlew clean build publishToMavenLocal
-```
-
-### Versions before 1.9.0
-
-This step requires the [Maven Build Tool](https://maven.apache.org/install.html) to be installed.
-```bash
-# In the folder with .git shown, the cloned repository
-
-# Cleans the working space, then installs the builds to your Local Maven Repository
-mvn clean install
 ```
 
 ## Implementation
@@ -140,5 +129,3 @@ dependencies {
     implementation("me.gamercoder215:mobchip-bukkit:1.8.1-SNAPSHOT")
 }
 ```
-
-
