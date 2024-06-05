@@ -1,20 +1,16 @@
 This wiki page will explain how you can use an experimental version of MobChipLite through your build tool.
 
 ## Setup
-This project uses the following JDKs, and building will fail if either is missing:
-- JDK 17 for MC 1.17-1.20.4
-- JDK 21 for MC 1.20.6+
-
-If you haven't already installed both, go ahead and do so from your [favorite distribution center](https://adoptium.net/temurin/releases/).
+This project only requires JDK 21, and building will fail if it is missing. If you haven't already installed it, go ahead and do so from your [favorite distribution center](https://adoptium.net/temurin/releases/).
 
 You can check by running the following command in your terminal:
 ```bash
 java --version
 
 # Example Output
-openjdk 17.0.1 2021-10-19
-OpenJDK Runtime Environment Temurin-17.0.1+12 (build 17.0.1+12)
-OpenJDK 64-Bit Server VM Temurin-17.0.1+12 (build 17.0.1+12, mixed mode, sharing)
+openjdk version "21.0.1" 2023-10-17 LTS
+OpenJDK Runtime Environment Temurin-21.0.1+12 (build 21.0.1+12-LTS)
+OpenJDK 64-Bit Server VM Temurin-21.0.1+12 (build 21.0.1+12-LTS, mixed mode, sharing)
 ```
 
 First, clone the repository:
