@@ -1,3 +1,1 @@
-Copyright © 2022-Present gmitch215. All Rights Reserved.
-
-Licensed under [GNU General Public License v3.0](https://github.com/gmitch215/MobChip/blob/master/LICENSE).
+Copyright © 2022-Present gmitch215. Licensed under [GNU General Public License v3.0](LICENSE).
