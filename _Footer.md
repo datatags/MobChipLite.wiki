@@ -1,1 +1,1 @@
-Copyright © 2022-Present gmitch215. Licensed under [GNU General Public License v3.0](LICENSE).
+Copyright © 2022-Present gmitch215. Licensed under [GNU General Public License v3.0](https://github.com/datatags/MobChipLite/blob/master/LICENSE).
